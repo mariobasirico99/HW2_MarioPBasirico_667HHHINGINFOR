@@ -1,0 +1,194 @@
+.home-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.filter-cont{
+  margin-bottom: 16px; 
+  display: flex; 
+  gap: 16px; 
+  flex-wrap: wrap;
+  margin-top: 20px !important;
+  align-self: center;
+  height: 60px;
+  button {
+    margin-top: 5px;
+    height: 50px;
+    white-space: nowrap; /* evita che il testo vada a capo */
+  }
+}
+.home-container {
+  padding: 12px;
+  background: linear-gradient(160deg, #e0f7fa, #ffffff);
+  height: 100%;  
+
+  .welcome-banner {
+    background: linear-gradient(90deg, #2e7d32, #66bb6a);
+    color: white;
+    padding: 12px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+
+    h2 {
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+  }
+ 
+  .card {
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+    }
+
+    mat-card-header {
+      mat-icon {
+        margin-right: 8px;
+        color: #1e3c72;
+      }
+    }
+  }
+
+  .admin-card {
+    background: #fff3e0;
+  }
+
+  .dashboard-card {
+    background: #e8f5e9;
+  }
+
+  .stats-card {
+    background: #e3f2fd;
+  }
+
+  mat-grid-tile {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding-top: 150px !important;
+    padding-bottom: 0 !important;
+  }
+  mat-grid-list{
+    height: 100px !important;
+    padding-bottom: 0 !important;
+  }
+ 
+  .spacer {
+    flex: 1 1 auto;
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  margin: 24px;
+}
+
+mat-form-field {
+  width: 320px;
+  margin-bottom: 16px;
+}
+
+.mat-elevation-z8 {
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
+
+/* Header */
+th.mat-header-cell {
+  background: linear-gradient(90deg, #1e88e5, #42a5f5);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Celle */
+td.mat-cell {
+  font-size: 15px;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding: 12px 16px;
+}
+
+/* Hover righe */
+tr.mat-row:hover {
+  background-color: #f5f9ff !important;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Paginatore */
+.mat-paginator {
+  background: #fafafa;
+  border-top: 1px solid #eee;
+}
+
+/* Effetto ombra e transizione */
+table.mat-table {
+  background: white;
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+table.mat-table:hover {
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+}
+.filter-field {
+  width: 100%;
+    margin-top: 16px;
+}
+
+.actions-header,
+.actions-cell {
+  text-align: right;
+}
+
+.actions-cell {
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px; /* Spazio uniforme tra le icone */
+
+  button.mat-icon-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    transition: background-color 0.2s, transform 0.2s;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+      transform: translateY(-2px);
+    }
+
+    mat-icon {
+      font-size: 22px; /* Icone leggermente più grandi */
+    }
+  }
+
+  button[color='primary'] mat-icon { color: #1976d2; }
+  button[color='accent'] mat-icon { color: #f57c00; }
+  button[color='warn'] mat-icon { color: #d32f2f; }
+  button:not([color]) mat-icon { color: #616161; }
+}
+
+
+.cdk-overlay-pane.mat-mdc-dialog-panel {
+  width: auto !important; /* o la larghezza che vuoi */
+  max-width: 90vw !important;
+}

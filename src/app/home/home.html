@@ -1,0 +1,178 @@
+<div class="home-wrapper">
+    <app-toolbar></app-toolbar>
+
+
+    <div class="home-container">
+        <div class="welcome-banner">
+            <h2>Benvenuto, {{ auth.getUsername() || 'Operatore' }}</h2>
+        </div>
+        <!--
+        <mat-grid-list cols="3" rowHeight="1:1" gutterSize="24px">
+            <mat-grid-tile *ngIf="auth.hasRole('admin')">
+                <mat-card class="card admin-card">
+                    <mat-card-header>
+                        <mat-card-title><mat-icon>admin_panel_settings</mat-icon> Admin</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        Gestisci utenti, immobili e impostazioni globali.
+                    </mat-card-content>
+                </mat-card>
+            </mat-grid-tile>
+
+            <mat-grid-tile>
+                <mat-card class="card dashboard-card">
+                    <mat-card-header>
+                        <mat-card-title><mat-icon>home</mat-icon> Dashboard Operatore</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        Visualizza clienti, appuntamenti e immobili assegnati.
+                    </mat-card-content>
+                </mat-card>
+            </mat-grid-tile>
+
+            <mat-grid-tile>
+                <mat-card class="card stats-card">
+                    <mat-card-header>
+                        <mat-card-title><mat-icon>analytics</mat-icon> Statistiche</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        Monitoraggio rapido di vendite, affitti e performance agenti.
+                    </mat-card-content>
+                </mat-card>
+            </mat-grid-tile>
+        </mat-grid-list>
+        -->
+        
+        
+        <div class="table-container">
+            <!-- Sezione Filtri -->
+            <div class="filters-container filter-cont" >
+            
+            <!-- Filtro ID -->
+            <mat-form-field appearance="outline" style="flex:0.5">
+                <mat-label>ID</mat-label>
+                <input matInput placeholder="Filtra per ID" [(ngModel)]="filterValues.id">
+            </mat-form-field>
+
+            <!-- Filtro Zona -->
+            <mat-form-field appearance="outline">
+                <mat-label>Zona</mat-label>
+                <mat-select [(ngModel)]="filterValues.zona">
+                    <mat-option value="">Tutte</mat-option>
+                    <mat-option *ngFor="let z of uniqueZonas" [value]="z">{{ z }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <!-- Filtro Assegnato -->
+            <mat-form-field appearance="outline">
+                <mat-label>Assegnato a</mat-label>
+                <mat-select [(ngModel)]="filterValues.assegnato">
+                    <mat-option value="">Tutti</mat-option>
+                    <mat-option *ngFor="let a of uniqueAssegnati" [value]="a">{{ a }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" style="flex: 1;">
+                <mat-label>Prezzo Min (€)</mat-label>
+                <input
+                matInput
+                name="prezzoMin"
+                type="number"
+                [(ngModel)]="filterValues.prezzoMin"
+                />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" style="flex: 1;">
+                <mat-label>Prezzo Max (€)</mat-label>
+                <input
+                matInput
+                name="prezzoMax"
+                type="number"
+                [(ngModel)]="filterValues.prezzoMax"
+                />
+            </mat-form-field>
+            <button mat-flat-button color="primary" (click)="applyFilter()">
+                Cerca
+            </button>
+            </div>
+
+
+            <div class="mat-elevation-z8">
+                <table mat-table [dataSource]="dataSource" matSort>
+                    <!-- Id -->
+                    <ng-container matColumnDef="id">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.id }} </td>
+                    </ng-container>
+                    <!-- Zona -->
+                    <ng-container matColumnDef="zona">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> Zona </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.zona }} </td>
+                    </ng-container>
+                    <!-- Indirizzo Column -->
+                    <ng-container matColumnDef="indirizzo">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> Indirizzo </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.indirizzo }} </td>
+                    </ng-container>
+                    <!-- ROI Column -->
+                    <ng-container matColumnDef="roi">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> ROI (%) </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.roi }}% </td>
+                    </ng-container>
+                    <!-- Metri Quadri -->
+                    <ng-container matColumnDef="metriQuadri">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> m² </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.metriQuadri }} m² </td>
+                    </ng-container>
+                        <!-- Prezzo Column -->
+                    <ng-container matColumnDef="prezzo">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> Prezzo (€) </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.prezzo | number:'1.0-0' }}€ </td>
+                    </ng-container>
+                    <!-- Assegnato Column -->
+                    <ng-container matColumnDef="assegnato">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> Assegnato a </th>
+                        <td mat-cell *matCellDef="let row"> {{ row.assegnato }} </td>
+                    </ng-container>
+
+                    <!-- Azioni Column -->
+                    <ng-container matColumnDef="azioni">
+                        <th mat-header-cell *matHeaderCellDef class="actions-header"> Azioni </th>
+                        <td mat-cell *matCellDef="let row" class="actions-cell">
+                            <button mat-icon-button color="primary" matTooltip="Link Sito Immobile" (click)="linkImmobile(row)">
+                                <mat-icon>link</mat-icon>
+                            </button>
+                            <button mat-icon-button color="accent" matTooltip="Modifica" (click)="onEdit(row)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button mat-icon-button color="primary" matTooltip="Assegna Immobile" (click)="assegnaImmobile(row)">
+                                <mat-icon>person_add</mat-icon>
+                            </button>
+                            <button mat-icon-button matTooltip="Dettaglio" (click)="dettaglio(row)">
+                                <img src="assets/icons-components/cronologia.png" alt="">
+                            </button>
+                        </td>
+                    </ng-container>
+
+
+                    <!-- Header & Rows -->
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                    <!-- No Data Row -->
+                    <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell" colspan="3">
+                            Nessun dato corrisponde al filtro 
+                        </td>
+                    </tr>
+                </table>
+
+                <mat-paginator [pageSizeOptions]="[10, 20 , 50]" showFirstLastButtons
+                    aria-label="Select page"></mat-paginator>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

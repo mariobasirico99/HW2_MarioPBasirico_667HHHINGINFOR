@@ -1,0 +1,92 @@
+.timeline-container {
+  position: relative;
+  margin: 40px auto;
+  padding: 0 20px;
+  max-width: 900px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #66bb6a, #2e7d32);
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: relative;
+  margin-bottom: 40px;
+
+  &.alt {
+    flex-direction: row-reverse;
+
+    .timeline-card {
+      margin-left: 0;
+      margin-right: 40px;
+    }
+
+    .timeline-icon {
+      left: auto;
+      right: calc(50% - 20px);
+    }
+  }
+
+  .timeline-icon {
+    position: absolute;
+    left: calc(50% - 20px);
+    top: 0;
+    background: white;
+    border: 3px solid #2e7d32;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+
+    mat-icon {
+      color: #2e7d32;
+    }
+  }
+
+  .timeline-card {
+    flex: 1;
+    margin-left: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+    mat-card-title {
+      color: #2e7d32;
+      font-weight: 600;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline-container::before {
+    left: 8px;
+  }
+
+  .timeline-item,
+  .timeline-item.alt {
+    flex-direction: column;
+    margin-left: 24px;
+
+    .timeline-icon {
+      left: -12px;
+      right: auto;
+    }
+
+    .timeline-card {
+      margin: 16px 0 0 24px;
+    }
+  }
+}

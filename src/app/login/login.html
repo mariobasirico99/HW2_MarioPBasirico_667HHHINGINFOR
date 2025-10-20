@@ -1,0 +1,30 @@
+<div class="login-page">
+  <div class="login-logo">
+    <img src="assets/icons/netrais.png" alt="Logo Netrais" />
+  </div>
+
+  <div class="login-form">
+    <mat-card class="login-card">
+      <h2>Login</h2>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <input matInput [(ngModel)]="username" name="username" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput [(ngModel)]="password" [type]="hidePassword ? 'password' : 'text'" name="password" required>
+        <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <div *ngIf="error" class="error">{{ error }}</div>
+
+      <button mat-raised-button color="primary" (click)="submit()" [disabled]="loading()">
+        Accedi
+      </button>
+    </mat-card>
+  </div>
+</div>

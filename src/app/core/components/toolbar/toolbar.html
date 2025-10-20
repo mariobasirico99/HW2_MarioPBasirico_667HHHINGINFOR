@@ -1,0 +1,13 @@
+<mat-toolbar class="toolbar">
+        <img src="assets/icons/netrais.png" alt="Logo Netrais" class="logo" (click)="goHome()"/>
+         <span class="app-title">NetRais</span>
+        
+        <span class="spacer"></span>
+         <!-- Gestione Utente -->
+        <button mat-icon-button matTooltip="Gestione Utente" (click)="openUserManagement()" class="user-btn">
+            <mat-icon>person</mat-icon>
+        </button>
+        <button mat-stroked-button color="accent" class="logout-btn" (click)="logout()">
+            Logout
+        </button>
+    </mat-toolbar>

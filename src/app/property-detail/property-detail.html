@@ -1,0 +1,38 @@
+<div #captureContainer class="capture-container">
+  
+  <div class="property-detail-container">
+    <h3>Caratteristiche Principali</h3>
+    <div class="features-grid">
+      <div class="column">
+        <div class="feature" *ngFor="let item of caratteristiche">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <div class="feature-text">
+            <div class="feature-title">{{ item.label }}</div>
+            <div class="feature-value">{{ item.value }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="feature" *ngFor="let item of caratteristicheDx">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <div class="feature-text">
+            <div class="feature-title">{{ item.label }}</div>
+            <div class="feature-value">{{ item.value }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <h3>Altre caratteristiche</h3>
+    <mat-chip-listbox aria-label="Altre caratteristiche" class="chip-list">
+      <mat-chip *ngFor="let chip of altreCaratteristiche">{{ chip }}</mat-chip>
+    </mat-chip-listbox>
+  </div>
+</div>
+<!-- Pulsante in alto a destra -->
+<button mat-raised-button  class="confirm-button" (click)="downloadPdf()" style="position: absolute; top: 10px; right: 10px;">
+  <mat-icon>download</mat-icon>
+</button>

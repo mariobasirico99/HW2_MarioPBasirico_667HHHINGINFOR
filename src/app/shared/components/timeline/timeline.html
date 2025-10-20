@@ -1,0 +1,17 @@
+<div class="timeline-container">
+  <div *ngFor="let event of events; let i = index" class="timeline-item" [class.alt]="i % 2 === 0">
+    <div class="timeline-icon">
+      <mat-icon>{{ event.icon }}</mat-icon>
+    </div>
+
+    <mat-card class="timeline-card">
+      <mat-card-header>
+        <mat-card-title>{{ event.date | date:'mediumDate' }}</mat-card-title>
+        <mat-card-subtitle>{{ event.title  }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ event.description }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
